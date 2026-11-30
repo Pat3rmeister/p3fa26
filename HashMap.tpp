@@ -122,14 +122,26 @@ std::size_t HashMap<V>::bucketCount() const {
 
 template <class V>
 double HashMap<V>::loadFactor() const {
-    // TODO
-    return 0.0;
+    return static_cast<double>(size_) / buckets_.size(); //casting it to a double due to integer division
 }
 
 template <class V>
 std::size_t HashMap<V>::longestChain() const {
-    // TODO
-    return 0;
+    std::size_t longest = 0;
+    for  (std::size_t x = 0; x < buckets_.size(); x++) {
+        std::size_t count = 0;
+        Node* current = buckets_[x];
+
+        while (current != nullptr) {
+            count++;
+            current = current->next;
+        }
+        if (count > longest) {
+            longest = count;
+        }
+    }
+
+    return longest;
 }
 
 template <class V>
