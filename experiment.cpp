@@ -88,7 +88,17 @@ int main(int argc, char* argv[]) {
     {
         std::ofstream out("hash_growth.csv");
         out << "n,bucket_count,load_factor,longest_chain\n";
-        // TODO
+        HashMap<int> map;
+
+        for (std::size_t i = 0; i < N; i++) {
+            map.put(keys[i], static_cast<int>(i));
+            if ((i + 1) % 1000 == 0) {
+                out << (i + 1) << ","
+                    << map.bucketCount() << ","
+                    << map.loadFactor() << ","
+                    << map.longestChain() << "\n";
+            }
+        }
     }
 
     // E2: Hash quality. For both weakHash and HashMap<int>::hashString,

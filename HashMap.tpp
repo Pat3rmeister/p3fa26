@@ -52,6 +52,9 @@ bool HashMap<V>::put(const std::string& key, const V& value) {
     Node* newNode = new Node{key, value, buckets_[index]};
     buckets_[index] = newNode;
     size_++;
+    if (loadFactor() > 2.0) {
+        rehash(buckets_.size() * 2);
+    }
 
     return true;
 }
