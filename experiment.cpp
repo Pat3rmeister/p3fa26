@@ -123,17 +123,14 @@ int main(int argc, char* argv[]) {
             weakHistogram[weakBuckets[i]]++;
             mineHistogram[mineBuckets[i]]++;
         }
-
         for (std::size_t chainLength = 0; chainLength <= N; chainLength++) {
-            if (weakHistogram[chainLength] > 0) {
+            if (weakHistogram[chainLength] > 0)
                 out << "weak," << chainLength << "," << weakHistogram[chainLength] << "\n";
-            }
-
-            if (mineHistogram[chainLength] > 0) {
-                out << "mine," << chainLength << "," << mineHistogram[chainLength] << "\n";
-            }
         }
-    }
+        for (std::size_t chainLength = 0; chainLength <= N; chainLength++) {
+            if (mineHistogram[chainLength] > 0)
+                out << "mine," << chainLength << "," << mineHistogram[chainLength] << "\n";
+        }
 
     // E3: Tree height. For n = 2^10, 2^11, ..., 2^17, build a TreeMap<int,int>
     // from keys 0..n-1 inserted (a) in ascending order and (b) in the order
