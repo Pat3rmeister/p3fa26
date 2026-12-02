@@ -94,9 +94,7 @@ int main(int argc, char* argv[]) {
             map.put(keys[i], static_cast<int>(i));
             if ((i + 1) % 1000 == 0) {
                 out << (i + 1) << ","
-                    << map.bucketCount() << ","
-                    << map.loadFactor() << ","
-                    << map.longestChain() << "\n";
+                    << map.bucketCount() << "," << map.loadFactor() << "," << map.longestChain() << "\n";
             }
         }
     }
