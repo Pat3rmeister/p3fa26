@@ -102,11 +102,37 @@ int main(int argc, char* argv[]) {
     // E2: Hash quality. For both weakHash and HashMap<int>::hashString,
     // place all N keys into 65536 buckets (index = hash % 65536) WITHOUT
     // using the HashMap class, then count how many buckets have each chain
-    // length. Write one row per (hash, chain_length) pair that occurs.
+    // length. Write one row per (hash, chain_length)    pair that occurs.
     {
         std::ofstream out("hash_quality.csv");
         out << "hash,chain_length,bucket_count\n";   // hash is "weak" or "mine"
-        // TODO
+        const std::size_t bucketCount = 65536;
+        std::vector<std::size_t> weakBuckets(bucketCount, 0);
+        std::vector<std::size_t> mineBuckets(bucketCount, 0);
+
+        for (const std::string& key : keys) {
+            std::size_t weakIndex = weakHash(key) % bucketCount;
+            std::size_t mineIndex = HashMap<int>::hashString(key) % bucketCount;
+            weakBuckets[weakIndex]++;
+            mineBuckets[mineIndex]++;
+        }
+        std::vector<std::size_t> weakHistogram(N + 1, 0);
+        std::vector<std::size_t> mineHistogram(N + 1, 0);
+
+        for (std::size_t i = 0; i < bucketCount; i++) {
+            weakHistogram[weakBuckets[i]]++;
+            mineHistogram[mineBuckets[i]]++;
+        }
+
+        for (std::size_t chainLength = 0; chainLength <= N; chainLength++) {
+            if (weakHistogram[chainLength] > 0) {
+                out << "weak," << chainLength << "," << weakHistogram[chainLength] << "\n";
+            }
+
+            if (mineHistogram[chainLength] > 0) {
+                out << "mine," << chainLength << "," << mineHistogram[chainLength] << "\n";
+            }
+        }
     }
 
     // E3: Tree height. For n = 2^10, 2^11, ..., 2^17, build a TreeMap<int,int>
