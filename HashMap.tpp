@@ -148,12 +148,28 @@ template <class V>
 std::size_t HashMap<V>::hashString(const std::string& s) {
     // TODO: design your own hash function. Do not call std::hash.
     // Justify your choice in your report.
-    (void)s;
-    return 0;
+    std::size_t hash = 0;
+    for (char c : s) {
+        hash = hash * 31 + c;
+    }
+    return hash;
 }
 
 template <class V>
 void HashMap<V>::rehash(std::size_t newBucketCount) {
     // TODO
-    (void)newBucketCount;
+    std::vector<Node*> newBuckets(newBucketCount, nullptr);
+    for (std::size_t i = 0; i < buckets_.size(); i++) {
+        Node* current = buckets_[i];
+        while (current != nullptr) {
+            Node* next = current->next;
+
+            std::size_t index = hashString(current->key) % newBuckets.size();
+            current->next = newBuckets[index];
+            newBuckets[index] = current;
+            current = next;
+        }
+
+    }
+    buckets_ = newBuckets;
 }
