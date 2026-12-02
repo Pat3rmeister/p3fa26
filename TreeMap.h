@@ -8,9 +8,9 @@
 //       see the assignment handout for its definition).
 // State which one you implemented in the comment below.
 //
-// Name:
-// SDSU ID:
-// Variant implemented (standard RB or LLRB):
+// Name: Patrick Quan
+// SDSU ID: 133858566
+// Variant implemented: Left leaning red black tree LLRB
 //
 // RULES
 //  - Do NOT change anything in the public section. The grader compiles
@@ -96,6 +96,16 @@ private:
     std::size_t size_ = 0;
 
     // Add your own private members below this line.
+    bool isRed(Node* node) const;
+
+    Node* rotateLeft(Node* node);
+    Node* rotateRight(Node* node);
+
+    void flipColors(Node* node);
+
+    Node* insert(Node* node, const K& key, const V& value, bool& inserted);
+
+    void clear(Node* node);
 };
 
 #include "TreeMap.tpp"

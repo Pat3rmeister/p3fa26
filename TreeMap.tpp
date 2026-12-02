@@ -10,15 +10,131 @@
 #include <stdexcept>
 
 template <std::totally_ordered K, class V>
-TreeMap<K, V>::~TreeMap() {
-    // TODO
+bool TreeMap<K, V>::isRed(Node* node) const {
+    if (node == nullptr) {
+        return false;
+    }
+
+    return node->color == Color::Red;
 }
 
 template <std::totally_ordered K, class V>
-bool TreeMap<K, V>::put(const K& key, const V& value) {
+typename TreeMap<K, V>::Node*
+TreeMap<K, V>::rotateLeft(Node* node) {
+    Node* newRoot = node->right;
+
+    node->right = newRoot->left;
+    newRoot->left = node;
+
+    newRoot->color = node->color;
+    node->color = Color::Red;
+
+    return newRoot;
+}
+
+template <std::totally_ordered K, class V>
+typename TreeMap<K, V>::Node*
+TreeMap<K, V>::rotateRight(Node* node) {
+    Node* newRoot = node->left;
+
+    node->left = newRoot->right;
+    newRoot->right = node;
+
+    newRoot->color = node->color;
+    node->color = Color::Red;
+
+    return newRoot;
+}
+
+template <std::totally_ordered K, class V>
+void TreeMap<K, V>::flipColors(Node* node) {
+    node->color = Color::Red;
+
+    if (node->left != nullptr) {
+        node->left->color = Color::Black;
+    }
+
+    if (node->right != nullptr) {
+        node->right->color = Color::Black;
+    }
+}
+
+template <std::totally_ordered K, class V>
+void TreeMap<K, V>::clear(Node* node) {
+    if (node == nullptr) {
+        return;
+    }
+
+    clear(node->left);
+    clear(node->right);
+
+    delete node;
+}
+
+template <std::totally_ordered K, class V>
+typename TreeMap<K, V>::Node*
+TreeMap<K, V>::insert(Node* node,
+                      const K& key,
+                      const V& value,
+                      bool& inserted) {
+    if (node == nullptr) {
+        inserted = true;
+
+        return new Node{
+            key,
+            value,
+            Color::Red,
+            nullptr,
+            nullptr
+        };
+    }
+
+    if (key < node->key) {
+        node->left = insert(node->left, key, value, inserted);
+    } else if (node->key < key) {
+        node->right = insert(node->right, key, value, inserted);
+    } else {
+        node->value = value;
+        inserted = false;
+        return node;
+    }
+
+    if (isRed(node->right) && !isRed(node->left)) {
+        node = rotateLeft(node);
+    }
+
+    if (isRed(node->left) && isRed(node->left->left)) {
+        node = rotateRight(node);
+    }
+
+    if (isRed(node->left) && isRed(node->right)) {
+        flipColors(node);
+    }
+
+    return node;
+}
+
+template <std::totally_ordered K, class V>
+TreeMap<K, V>::~TreeMap() {
     // TODO
-    (void)key; (void)value;
-    return false;
+    clear(root_);
+}
+//two cases
+//Insert a new node
+//replace existing node
+template <std::totally_ordered K, class V>
+bool TreeMap<K, V>::put(const K& key, const V& value) {
+    bool inserted = false;
+
+    root_ = insert(root_, key, value, inserted);
+
+    root_->color = Color::Black;
+
+    if (inserted) {
+        size_++;
+    }
+
+    return inserted;
 }
 
 template <std::totally_ordered K, class V>

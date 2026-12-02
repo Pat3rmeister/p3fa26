@@ -132,24 +132,25 @@ int main(int argc, char* argv[]) {
                 out << "mine," << chainLength << "," << mineHistogram[chainLength] << "\n";
         }
 
-    // E3: Tree height. For n = 2^10, 2^11, ..., 2^17, build a TreeMap<int,int>
-    // from keys 0..n-1 inserted (a) in ascending order and (b) in the order
-    // given by shuffledInts(seed, n).
-    {
-        std::ofstream out("tree_height.csv");
-        out << "n,order,height,log2_n,bound_2log2_n_plus_1\n";  // order is "sorted" or "random"
-        // TODO
-    }
+        // E3: Tree height. For n = 2^10, 2^11, ..., 2^17, build a TreeMap<int,int>
+        // from keys 0..n-1 inserted (a) in ascending order and (b) in the order
+        // given by shuffledInts(seed, n).
+        {
+            std::ofstream out("tree_height.csv");
+            out << "n,order,height,log2_n,bound_2log2_n_plus_1\n";  // order is "sorted" or "random"
+            // TODO
+        }
 
-    // E4: Timing. Using the N string keys, time (a) putting every key and
-    // (b) getting every key, for HashMap<int> and TreeMap<std::string,int>.
-    // Repeat each measurement 3 times and report the median.
-    {
-        std::ofstream out("timing.csv");
-        out << "structure,operation,n,median_seconds\n";  // structure is "hash" or "tree"; operation is "put" or "get"
-        // TODO
-    }
+        // E4: Timing. Using the N string keys, time (a) putting every key and
+        // (b) getting every key, for HashMap<int> and TreeMap<std::string,int>.
+        // Repeat each measurement 3 times and report the median.
+        {
+            std::ofstream out("timing.csv");
+            out << "structure,operation,n,median_seconds\n";  // structure is "hash" or "tree"; operation is "put" or "get"
+            // TODO
+        }
 
-    std::cout << "Wrote hash_growth.csv, hash_quality.csv, tree_height.csv, timing.csv\n";
-    return 0;
+        std::cout << "Wrote hash_growth.csv, hash_quality.csv, tree_height.csv, timing.csv\n";
+        return 0;
+    }
 }
