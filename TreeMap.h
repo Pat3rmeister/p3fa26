@@ -106,6 +106,10 @@ private:
     Node* insert(Node* node, const K& key, const V& value, bool& inserted);
 
     void clear(Node* node);
+
+    int treeHeight(const Node* node) const;
+
+    void collectKeys(const Node* node, std::vector<K>& result) const;
 };
 
 #include "TreeMap.tpp"

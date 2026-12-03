@@ -48,14 +48,26 @@ TreeMap<K, V>::rotateRight(Node* node) {
 
 template <std::totally_ordered K, class V>
 void TreeMap<K, V>::flipColors(Node* node) {
-    node->color = Color::Red;
+    if (node->color == Color::Red) {
+        node->color = Color::Black;
+    } else {
+        node->color = Color::Red;
+    }
 
     if (node->left != nullptr) {
-        node->left->color = Color::Black;
+        if (node->left->color == Color::Red) {
+            node->left->color = Color::Black;
+        } else {
+            node->left->color = Color::Red;
+        }
     }
 
     if (node->right != nullptr) {
-        node->right->color = Color::Black;
+        if (node->right->color == Color::Red) {
+            node->right->color = Color::Black;
+        } else {
+            node->right->color = Color::Red;
+        }
     }
 }
 
@@ -119,8 +131,37 @@ TreeMap<K, V>::insert(Node* node, const K& key, const V& value, bool& inserted) 
 }
 
 template <std::totally_ordered K, class V>
+int TreeMap<K, V>::treeHeight(const Node* node) const {
+    if (node == nullptr) {
+        return -1;
+    }
+
+    int leftHeight = treeHeight(node->left);
+    int rightHeight = treeHeight(node->right);
+
+    if (leftHeight > rightHeight) {
+        return leftHeight + 1;
+    } else {
+        return rightHeight + 1;
+    }
+}
+
+template <std::totally_ordered K, class V>
+void TreeMap<K, V>::collectKeys(
+    const Node* node,
+    std::vector<K>& result) const {
+
+    if (node == nullptr) {
+        return;
+    }
+
+    collectKeys(node->left, result);
+    result.push_back(node->key);
+    collectKeys(node->right, result);
+}
+
+template <std::totally_ordered K, class V>
 TreeMap<K, V>::~TreeMap() {
-    // TODO
     clear(root_);
 }
 //two cases
@@ -140,15 +181,35 @@ bool TreeMap<K, V>::put(const K& key, const V& value) {
 
 template <std::totally_ordered K, class V>
 std::optional<V> TreeMap<K, V>::get(const K& key) const {
-    // TODO
-    (void)key;
+    const Node* current = root_;
+
+    while (current != nullptr) {
+        if (key < current->key) {
+            current = current->left;
+        } else if (current->key < key) {
+            current = current->right;
+        } else {
+            return current->value;
+        }
+    }
+
     return std::nullopt;
 }
 
 template <std::totally_ordered K, class V>
 bool TreeMap<K, V>::contains(const K& key) const {
-    // TODO
-    (void)key;
+    const Node* current = root_;
+    while (current != nullptr) {
+        if (key < current->key) {
+            current = current->left;
+        }
+        else if (current->key < key) {
+            current = current->right;
+        }
+        else {
+            return true;
+        }
+    }
     return false;
 }
 
@@ -164,21 +225,34 @@ bool TreeMap<K, V>::empty() const {
 
 template <std::totally_ordered K, class V>
 int TreeMap<K, V>::height() const {
-    // TODO
-    return -1;
+    return treeHeight(root_);
 }
 
 template <std::totally_ordered K, class V>
 std::optional<K> TreeMap<K, V>::floorKey(const K& key) const {
-    // TODO
-    (void)key;
-    return std::nullopt;
+    const Node* current = root_;
+    std::optional<K> result;
+
+    while (current != nullptr) {
+        if (current->key == key) {
+            return current->key;
+        } else if (current->key < key) {
+            result = current->key;
+            current = current->right;
+        } else {
+            current = current->left;
+        }
+    }
+    return result;
 }
 
 template <std::totally_ordered K, class V>
 std::vector<K> TreeMap<K, V>::keys() const {
-    // TODO
-    return {};
+    std::vector<K> result;
+
+    collectKeys(root_, result);
+
+    return result;
 }
 
 template <std::totally_ordered K, class V>
