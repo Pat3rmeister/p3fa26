@@ -138,7 +138,32 @@ int main(int argc, char* argv[]) {
         {
             std::ofstream out("tree_height.csv");
             out << "n,order,height,log2_n,bound_2log2_n_plus_1\n";  // order is "sorted" or "random"
-            // TODO
+            for (int exponent = 10; exponent <= 17; exponent++) {
+                int n = 1 << exponent;
+
+                TreeMap<int, int> sortedTree;
+
+                for (int i = 0; i < n; i++) {
+                    sortedTree.put(i, i);
+                }
+
+                out << n << ",sorted,"
+                    << sortedTree.height() << ","
+                    << exponent << ","
+                    << (2 * exponent + 1) << "\n";
+
+                TreeMap<int, int> randomTree;
+                std::vector<int> order = shuffledInts(seed, n);
+
+                for (int i = 0; i < n; i++) {
+                    randomTree.put(order[i], order[i]);
+                }
+
+                out << n << ",random,"
+                    << randomTree.height() << ","
+                    << exponent << ","
+                    << (2 * exponent + 1) << "\n";
+            }
         }
 
         // E4: Timing. Using the N string keys, time (a) putting every key and
